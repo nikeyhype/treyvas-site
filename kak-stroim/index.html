@@ -459,7 +459,7 @@ function heroSlides(){clearInterval(HST);const b=document.querySelector(".hsl");
  document.querySelectorAll(".hnv").forEach(n=>n.onclick=()=>{go(i+ +n.dataset.d);start()});go(0);start()}
 const VID={z35:"img/vid/z35",z36:"img/vid/z36"};
 const PDF={z35:"docs/zarechnaya-35.pdf",z36:"docs/zarechnaya-36.pdf",l191:"docs/lazurnaya-19-1.pdf",l192:"docs/lazurnaya-19-2.pdf",l193:"docs/lazurnaya-19-3.pdf",r1:"docs/rechnaya-1.pdf",r2:"docs/rechnaya-2.pdf"};
-const BUILD="1796306196";
+const BUILD="1796308638";
 const HM={l11:{price:25,area:2062.7,lot:null,view:"park",ready:4,water:0},l191:{price:30,area:2303.1,lot:48,view:"golf",ready:12},l192:{price:26,area:2117.9,lot:34,view:"golf",ready:12},l193:{price:23,area:2226.8,lot:35,view:"golf",ready:12},z35:{price:14.9,area:1465,lot:30,view:"golf",ready:0},z36:{price:14.9,area:1537.1,lot:30,view:"golf",ready:0},r1:{price:26,area:1800,lot:52,view:"river",ready:8},r2:{price:28,area:2125,lot:51,view:"river",ready:8}};
 const QZ=[["budget","Бюджет",[["до $15 млн",15],["до $25 млн",25],["до $30 млн",30],["Не важно",99]]],["area","Площадь дома",[["Около 1 400 м²",1400],["Около 2 000 м²",2000],["Чем больше, тем лучше",9999]]],["view","Что за окном",[["Гольф-поле","golf"],["Река и свой пирс","river"],["Парк и тишина","park"],["Не важно","any"]]],["when","Когда въезжать",[["Сразу",0],["В течение года",12],["Не спешу",99]]]];
 function qzScore(a){return Object.keys(HM).filter(k=>!V2||(HM[k].ready<=a.when&&(a.budget>=99||HM[k].price==null||HM[k].price<=a.budget))).map(k=>{const m=HM[k];let s=0,why=[];
@@ -679,6 +679,16 @@ document.addEventListener("click",e=>{const f=e.target.closest(".pfb[data-go]");
 document.addEventListener("input",e=>{if(e.target.id==="pstep")pieGo(+e.target.value)});
 addEventListener("scroll",pieTick,{passive:true});addEventListener("resize",pieTick);
 
+/* Дорога Лазурных 19.1–19.3 по «Проекту дороги и подпорной стенки» 19.02.2026: прямая вдоль фасадов, разворотная «капля» Ø26 м между 19.1 и 19.2 (заходит в линию участков), у 19.3 плавный поворот и уход вниз вдоль боковой границы. Координаты в системе Лота 2 (19.1), ox — сдвиг к своему лоту. */
+function LZG(SI){if(SI._lzg)return SI._lzg;const o=SI.lz.ox||0,rd=SI.road,hw=4,xs=16,xc=-202,fr=14,D=[-26,-95],dl=Math.hypot(...D),d2=[D[0]/dl,D[1]/dl],ph=Math.acos(-d2[0]),f=fr*Math.tan(ph/2),cl=[];
+ for(let x=xs;x>xc+f;x-=4)cl.push([x,0]);const T1=[xc+f,0],cc=[T1[0],-fr],a0=Math.PI/2,a1=Math.atan2(d2[0]*fr- 0,0)||0;
+ const T2=[xc+d2[0]*f,d2[1]*f];const s0=Math.atan2(T1[1]-cc[1],T1[0]-cc[0]),s1=Math.atan2(T2[1]-cc[1],T2[0]-cc[0]);let e=s1;while(e<s0)e+=Math.PI*2;if(e-s0>Math.PI)e-=Math.PI*2;
+ for(let i=0;i<=16;i++){const t=s0+(e-s0)*i/16;cl.push([cc[0]+fr*Math.cos(t),cc[1]+fr*Math.sin(t)])}
+ for(let k=8;k<=dl-f;k+=8)cl.push([T2[0]+d2[0]*k,T2[1]+d2[1]*k]);
+ const L=[],R=[];cl.forEach((p,i)=>{const a=cl[Math.max(0,i-1)],b=cl[Math.min(cl.length-1,i+1)],tx=b[0]-a[0],tz=b[1]-a[1],n=Math.hypot(tx,tz)||1,nx=-tz/n,nz=tx/n;L.push([p[0]-nx*hw,p[1]-nz*hw]);R.push([p[0]+nx*hw,p[1]+nz*hw])});
+ const N=L[0][1]>R[0][1]?L:R,S=N===L?R:L,cap=[];for(let i=1;i<12;i++){const t=-Math.PI/2+i/12*Math.PI;cap.push([xs+hw*Math.cos(t),hw*Math.sin(t)])}
+ const out=N.concat(S.slice().reverse(),cap).map(p=>[p[0]+o,rd+p[1]]);
+ return SI._lzg={out,cl:cl.map(p=>[p[0]+o,rd+p[1]]),hw,bx:-46+o,bz:rd-9,br:13}}
 async function pie3d(){
  if(P3){cancelAnimationFrame(P3.raf);P3.renderer.dispose();P3=null}
  const cv=document.getElementById("cv"); if(!cv||!window.THREE) return;
@@ -799,13 +809,16 @@ async function pie3d(){
  if(L191&&!G.drive){const _s=site;site=grp[10];flat(10,15,asph,5.8,20.5);flat(52,7,asph,-21,24.5);site=_s}
  if(G.drive||(!L191&&G.gdoors)){const DR=G.drive,g0=G.gdoors?G.gdoors[0]:null,g1=G.gdoors?G.gdoors[G.gdoors.length-1]:null,x0=DR?DR[0]:(g0[0]-CX)*u,x1=DR?DR[1]:(g1[0]+g1[2]-CX)*u,z0=DR?DR[2]:(g0[1]+1-CZ)*u,SI=G.site;
   const dz=SI?SI.front-z0:22;flat(x1-x0+2,dz,asph,(x0+x1)/2,z0+dz/2);
-  if(SI){if(SI.lz){const {L,R}=SI.lz,disc=(r,x,z)=>{const c=new T.Mesh(new T.CylinderGeometry(r,r,.04,48),asph);c.position.set(x,-.02,z);c.receiveShadow=true;site.add(c)};flat(R-L,8,asph,(L+R)/2,SI.road);{const LZ=SI.road+11;const ring=new T.Mesh(new T.RingGeometry(4.5,11.5,48),asph);ring.rotation.x=-Math.PI/2;ring.position.set(R,.025,LZ);ring.receiveShadow=true;site.add(ring);const isl=new T.Mesh(new T.CylinderGeometry(4.5,4.5,.25,40),M(0x5d8a3c,{roughness:1}));isl.position.set(R,.12,LZ);isl.receiveShadow=true;site.add(isl);const kb=new T.Mesh(new T.TorusGeometry(4.6,.18,6,40),M(0xbdb6a6,{roughness:.9}));kb.rotation.x=-Math.PI/2;kb.position.set(R,.15,LZ);site.add(kb)}if(R<x0){const gx=(x0+x1)/2;flat(gx-R-12,6,asph,(gx+R+12)/2,SI.road)}disc(4,L,SI.road);const dx=-48,dz=-64,len=Math.hypot(dx,dz),dg=new T.Mesh(new T.BoxGeometry(len,.04,8),asph);dg.position.set(L+dx/2,-.02,SI.road+dz/2);dg.rotation.y=Math.atan2(-dz,dx);dg.receiveShadow=true;site.add(dg);disc(11,L+dx,SI.road+dz)}else flat(560,8,asph,0,SI.road);
+  if(SI){if(SI.lz){const Q=LZG(SI),sh=new T.Shape();Q.out.forEach((p,i)=>i?sh.lineTo(p[0],-p[1]):sh.moveTo(p[0],-p[1]));const rm=(g,y)=>{const m=new T.Mesh(g,asph);m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;site.add(m)};{const g=new T.ShapeGeometry(sh,4),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/2,uv.getY(i)/2);rm(g,.012)}{const bs=new T.Shape();bs.absarc(Q.bx,-Q.bz,Q.br,0,Math.PI*2,false);const g=new T.ShapeGeometry(bs,48),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/2,uv.getY(i)/2);rm(g,.008)}
+    {const kb=new T.Mesh(new T.TorusGeometry(Q.br,.12,5,72),M(0x8d8a84,{roughness:.9}));kb.rotation.x=Math.PI/2;kb.position.set(Q.bx,.03,Q.bz);kb.scale.z=.6;site.add(kb)}}else flat(560,8,asph,0,SI.road);
    flat(1.8,SI.front-SI.path[1],pave,SI.path[0],(SI.front+SI.path[1])/2,0,.06);
    const postM=M(0x2b2c2e,{roughness:.5,metalness:.4}),slatM=M(0x3a3b3e,{roughness:.6,metalness:.3});
    const fence=(ax,az,bx,bz)=>{const L=Math.hypot(bx-ax,bz-az),n=Math.max(1,Math.round(L/2.5)),ang=Math.atan2(bz-az,bx-ax);for(let i=0;i<=n;i++){const t=i/n,p=new T.Mesh(new T.BoxGeometry(.15,2,.15),postM);p.position.set(ax+(bx-ax)*t,1,az+(bz-az)*t);p.castShadow=true;site.add(p)}
     for(const h of [.35,.75,1.15,1.55,1.9]){const b=new T.Mesh(new T.BoxGeometry(L,.12,.05),slatM);b.position.set((ax+bx)/2,h,(az+bz)/2);b.rotation.y=-ang;b.castShadow=true;site.add(b)}};
-   const gx0=x0-1.2,gx1=x1+1.2;{const op=[[gx0-.3,gx1+.3],[SI.path[0]-.7,SI.path[0]+.7]].sort((a,b)=>a[0]-b[0]);let cx=-SI.fx;op.forEach(([a,b])=>{if(a>cx+.3)fence(cx,SI.front,a,SI.front);cx=Math.max(cx,b)});if(SI.fx>cx+.3)fence(cx,SI.front,SI.fx,SI.front)}
-   fence(-SI.fx,SI.front,-SI.fx,SI.back);fence(SI.fx,SI.front,SI.fx,SI.back);if(SI.backFence)fence(-SI.fx,SI.back,SI.fx,SI.back);
+   const gx0=x0-1.2,gx1=x1+1.2;const BQ=SI.lz?LZG(SI):null,BR=BQ?BQ.br+.7:0,BD=BQ?BR*BR-(SI.front-BQ.bz)**2:-1,BO=BD>0?[BQ.bx-Math.sqrt(BD),BQ.bx+Math.sqrt(BD)]:null,sideZ=x=>{if(!BQ)return SI.front;const d=BR*BR-(x-BQ.bx)**2;return d>0?Math.min(SI.front,BQ.bz-Math.sqrt(d)):SI.front};
+   if(BO){let pv=null;for(let i=0;i<=144;i++){const t=Math.PI/2+i/144*Math.PI*2,px=BQ.bx+BR*Math.cos(t),pz=BQ.bz+BR*Math.sin(t),ok=pz<=SI.front+.01&&Math.abs(px)<=SI.fx+.01;const P=[px,pz];if(ok&&pv)fence(pv[0],pv[1],P[0],P[1]);pv=ok?P:null}}
+   {const op=[[gx0-.3,gx1+.3],[SI.path[0]-.7,SI.path[0]+.7]].concat(BO?[BO]:[]).sort((a,b)=>a[0]-b[0]);let cx=-SI.fx;op.forEach(([a,b])=>{if(a>cx+.3)fence(cx,SI.front,a,SI.front);cx=Math.max(cx,b)});if(SI.fx>cx+.3)fence(cx,SI.front,SI.fx,SI.front)}
+   fence(-SI.fx,sideZ(-SI.fx),-SI.fx,SI.back);fence(SI.fx,sideZ(SI.fx),SI.fx,SI.back);if(SI.backFence)fence(-SI.fx,SI.back,SI.fx,SI.back);
    {const gate=new T.Group(),gw=gx1-gx0;const fr=new T.Mesh(new T.BoxGeometry(gw,.12,.08),postM);fr.position.y=1.95;gate.add(fr);for(let i=0;i<Math.floor(gw/.22);i++){const sl=new T.Mesh(new T.BoxGeometry(.12,1.8,.06),slatM);sl.position.set(-gw/2+.11+i*.22,1,0);gate.add(sl)}
     const rail=new T.Mesh(new T.BoxGeometry(gw*2,.1,.12),postM);rail.position.set(-gw/2,.05,0);gate.add(rail);gate.position.set((gx0+gx1)/2,0,SI.front-.4);G._gate={g:gate,x0:(gx0+gx1)/2,gw,o:0};gate.traverse(o=>{if(o.isMesh)o.castShadow=true});site.add(gate);
     [gx0-.15,gx1+.15].forEach(x=>{const p=new T.Mesh(new T.BoxGeometry(.3,2.2,.3),postM);p.position.set(x,1.1,SI.front);site.add(p)})}
@@ -821,7 +834,7 @@ async function pie3d(){
  if(G.site){const SI=G.site,F=SI.fx;
   // living green fence: clipped hedge along the back and both sides, inside the metal fence
   const hedge=(x,z,w,d,h)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),hedgeM);m.position.set(x,h/2,z);m.castShadow=m.receiveShadow=true;const uv=m.geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.max(w,d)/2.4,uv.getY(i)*h/2.4);site.add(m)};
-  if(!SI.river)hedge(0,SI.back+.9,2*F-.4,1.4,2.6);hedge(-F+.8,(SI.back+SI.front)/2,1.2,SI.front-SI.back-2,2.1);hedge(F-.8,(SI.back+SI.front)/2,1.2,SI.front-SI.back-2,2.1);
+  if(!SI.river)hedge(0,SI.back+.9,2*F-.4,1.4,2.6);[-1,1].forEach(sg=>{const hx=sg*(F-.8);let top=SI.front-1;if(SI.lz){const Q=LZG(SI),d=(Q.br+2.5)**2-(hx-Q.bx)**2;if(d>0)top=Math.min(top,Q.bz-Math.sqrt(d))}hedge(hx,(SI.back+1+top)/2,1.2,top-SI.back-1,2.1)});
   // spruce row behind the back hedge, before the golf course
   if(!SI.river)for(let x=-F+2;x<=F-2;x+=5.2)PF.push([x+(rnd()-.5)*1.2,SI.back-1.6-rnd()*1.4,8+rnd()*4]);else[-F+4,-F*.45,F*.55,F-3].forEach(x=>PB.push([x,SI.back+1.5]));
   if(SI.river){const RV=SI.river,bz=SI.back-1;
@@ -856,7 +869,7 @@ async function pie3d(){
    boat.traverse(o=>{if(o.isMesh)o.castShadow=true});boat.position.set(px+pw/2+1.8,.0,pz-1.2);boat.rotation.y=Math.PI;site.add(boat);var BOATA={b:boat,x0:px+pw/2+1.8,z0:pz-1.2,zm:bz-RV.w*.4}
 }
   // trees along the side fences: spruce and broadleaf alternating
-  for(const sx of [-1,1])for(let z=SI.back+7,k=0;z<SI.front-6;z+=8.5,k++){const x=sx*(F-3.4);if(k%2)PF.push([x,z,7+rnd()*3]);else PB.push([x,z])}
+  for(const sx of [-1,1])for(let z=SI.back+7,k=0;z<SI.front-6;z+=8.5,k++){const x=sx*(F-3.4);if(SI.lz&&Math.hypot(x-LZG(SI).bx,z-LZG(SI).bz)<LZG(SI).br+3.5)continue;if(k%2)PF.push([x,z,7+rnd()*3]);else PB.push([x,z])}
   // front garden: sculpture on a stone plinth beside the entrance path, paved circle, boxwood balls
   if(SI.statue){  const sx0=SI.path[0]+7*(SI.statueSide||1),sz0=(SI.path[1]+SI.front)/2+2;
   const disc=new T.Mesh(new T.CylinderGeometry(3.2,3.2,.06,48),pave);disc.position.set(sx0,0,sz0);disc.receiveShadow=true;site.add(disc);
@@ -870,7 +883,7 @@ async function pie3d(){
   const ballG=new T.IcosahedronGeometry(1,2);[[-2.4,0],[2.4,0],[0,-2.4],[0,2.4]].forEach(([dx,dz])=>{const b=new T.Mesh(ballG,hedgeM);b.scale.setScalar(.55);b.position.set(sx0+dx,.5,sz0+dz);b.castShadow=true;site.add(b)});
   for(let z=SI.path[1]+3;z<SI.front-1;z+=4)[-1.6,1.6].forEach(dx=>{if(Math.abs(z-sz0)<1.6&&dx>0)return;const b=new T.Mesh(ballG,hedgeM);b.scale.setScalar(.45);b.position.set(SI.path[0]+dx,.4,z);b.castShadow=true;site.add(b)});}
  }
- const GZ=-(HZ-29);const SIT=G.site;const NBS=SIT?(SIT.neighbors||(SIT.neighbor?[SIT.neighbor]:[])):[];const GD=G.gdoors?[(G.gdoors[0][0]-CX)*u-2,(G.gdoors[G.gdoors.length-1][0]+G.gdoors[G.gdoors.length-1][2]-CX)*u+2,(G.gdoors[0][1]-CZ)*u]:null;const lzF=(x,z)=>{if(!(SIT&&SIT.lz))return true;const {L,R}=SIT.lz,ax=L,az=SIT.road,bx=L-48,bz=SIT.road-64,t=Math.max(0,Math.min(1,((x-ax)*(bx-ax)+(z-az)*(bz-az))/((bx-ax)**2+(bz-az)**2))),d=Math.hypot(x-ax-t*(bx-ax),z-az-t*(bz-az));return d>8&&Math.hypot(x-R,z-SIT.road-11)>14&&Math.hypot(x-bx,z-bz)>15&&!(x>R+2&&Math.abs(z-SIT.road)<6)};
+ const GZ=-(HZ-29);const SIT=G.site;const NBS=SIT?(SIT.neighbors||(SIT.neighbor?[SIT.neighbor]:[])):[];const GD=G.gdoors?[(G.gdoors[0][0]-CX)*u-2,(G.gdoors[G.gdoors.length-1][0]+G.gdoors[G.gdoors.length-1][2]-CX)*u+2,(G.gdoors[0][1]-CZ)*u]:null;const lzF=(x,z)=>{if(!(SIT&&SIT.lz))return true;const Q=LZG(SIT);if(Math.hypot(x-Q.bx,z-Q.bz)<Q.br+3)return false;for(let i=1;i<Q.cl.length;i++){const a=Q.cl[i-1],b=Q.cl[i],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));if(Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<Q.hw+4)return false}return true};
  const rvF=(x,z)=>{if(!(SIT&&SIT.river))return true;const XL=(SIT.river.x1||0)-34;return !(x<XL+3&&x>XL-70&&z<36&&z>SIT.back-48)};
  const free=(x,z)=>lzF(x,z)&&rvF(x,z)&&!(SIT&&SIT.river&&z<SIT.back+2&&z>SIT.back-SIT.river.w-4)&&!(SIT&&((Math.abs(x)<SIT.fx+3&&z>SIT.back-3&&z<SIT.road+6)||Math.abs(z-SIT.road)<6||NBS.some(NB=>x>NB.dx-SIT.fx-4&&x<NB.dx+SIT.fx+4&&z>SIT.back-3&&z<SIT.road)))&&!(GD&&x>GD[0]-4&&x<GD[1]+4&&z>GD[2]-2&&z<GD[2]+26)&&!(z<-40+GZ&&Math.abs(x)<95)&&!(L191&&x<14&&x>-50&&z>14&&z<34)&&!(L191&&Math.abs(x-EX)<8&&z>EZ-2&&z<EZ+22)&&Math.hypot(x/(HX+10),z/(HZ+10))>1;
  const firs=PF.slice();for(let k=0;k<1200&&firs.length<95+PF.length;k++){const a=rnd()*6.283,r=55+Math.pow(rnd(),.7)*120,x=Math.cos(a)*r,z=Math.sin(a)*r*.9;if(!free(x,z))continue;firs.push([x,z,9+rnd()*11])}
@@ -1078,7 +1091,7 @@ async function pie3d(){
   const winM=glass,day={sun:sun.intensity,hemi:hemi.intensity,exp:renderer.toneMappingExposure,bg:scene.background,fog:scene.fog.color.clone(),env:scene.environment},nightC=new T.Color(0x0e1626),fogN=new T.Color(0x141c2a);
   const lamps=[],lampM=new T.MeshStandardMaterial({color:0x222222,emissive:0xffd9a0,emissiveIntensity:0});
   if(G.site){const SI=G.site,pts=[];for(let z=SI.path[1]+3;z<SI.front-1;z+=5)pts.push([SI.path[0]+1.6,z]);for(let x=-SI.fx+6;x<SI.fx;x+=12)pts.push([x,SI.front-1.2]);
-   pts.forEach(([x,z])=>{const p=new T.Mesh(new T.CylinderGeometry(.06,.08,1.2,6),M(0x2a2a2a));p.position.set(x,.6,z);const h=new T.Mesh(new T.CylinderGeometry(.24,.24,.32,10),lampM);h.position.set(x,1.25,z);SB.add(p,h);lamps.push(h)})}
+   pts.filter(([x,z])=>!(SI.lz&&Math.hypot(x-LZG(SI).bx,z-LZG(SI).bz)<LZG(SI).br+1.5)).forEach(([x,z])=>{const p=new T.Mesh(new T.CylinderGeometry(.06,.08,1.2,6),M(0x2a2a2a));p.position.set(x,.6,z);const h=new T.Mesh(new T.CylinderGeometry(.24,.24,.32,10),lampM);h.position.set(x,1.25,z);SB.add(p,h);lamps.push(h)})}
   // facade lighting: uplight washes on walls, glow strip under the roof edge
   const washT=(()=>{const c=document.createElement("canvas");c.width=64;c.height=128;const x=c.getContext("2d");const g=x.createRadialGradient(32,128,2,32,128,120);g.addColorStop(0,"rgba(255,214,150,1)");g.addColorStop(.35,"rgba(255,190,120,.55)");g.addColorStop(1,"rgba(255,170,100,0)");x.fillStyle=g;x.fillRect(0,0,64,128);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
   const washM=new T.MeshBasicMaterial({map:washT,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});
