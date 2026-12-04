@@ -1,7 +1,7 @@
 import json,re,glob,subprocess
 root='/home/claude/treyvas/'
-subprocess.run(['python3','/home/claude/regen.py'],check=True)
-subprocess.run(['node','/home/claude/prerender2.js'],check=True,capture_output=True)
+subprocess.run(['python3',root+'tools/regen.py'],check=True)
+subprocess.run(['node',root+'tools/prerender2.js'],check=True,capture_output=True)
 pre=json.load(open('/tmp/pre.json'))
 files={'home':root+'index.html'}
 for f in glob.glob(root+'*/index.html'):files[f.split('/')[-2]]=f

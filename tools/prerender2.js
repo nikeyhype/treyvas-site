@@ -5,8 +5,8 @@ const out={};
 (async()=>{
 for(const p of ['',...pages]){
   const vc=new VirtualConsole();let errs=[];vc.on('jsdomError',e=>errs.push(String(e.message||e).slice(0,120)));
-  const dom=new JSDOM(html.replace(/<script[^>]*src=[^>]*><\/script>/g,''),{url:'https://treyvas.dev/'+(p?p+'/':''),runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){
-    w.matchMedia=()=>({matches:false,addEventListener(){},addListener(){}});w.IntersectionObserver=class{observe(){}disconnect(){}};w.ResizeObserver=class{observe(){}disconnect(){}};
+  const dom=new JSDOM(html.replace(/<script[^>]*src=[^>]*><\/script>/g,''),{url:'https://treyvas.ru/'+(p?p+'/':''),runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){
+    Object.defineProperty(w.navigator,'language',{value:'ru-RU'});w.matchMedia=()=>({matches:false,addEventListener(){},addListener(){}});w.IntersectionObserver=class{observe(){}disconnect(){}};w.ResizeObserver=class{observe(){}disconnect(){}};
     w.fetch=()=>Promise.reject('x');w.ym=()=>{};w.scrollTo=()=>{};w.HTMLMediaElement.prototype.play=()=>Promise.resolve();w.HTMLMediaElement.prototype.pause=()=>{};w.HTMLMediaElement.prototype.load=()=>{};
   }});
   await new Promise(r=>setTimeout(r,300));
