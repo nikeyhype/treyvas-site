@@ -437,7 +437,7 @@ function heroSlides(){clearInterval(HST);const b=document.querySelector(".hsl");
  document.querySelectorAll(".hnv").forEach(n=>n.onclick=()=>{go(i+ +n.dataset.d);start()});go(0);start()}
 const VID={z35:"img/vid/z35",z36:"img/vid/z36"};
 const PDF={z35:"docs/zarechnaya-35.pdf",z36:"docs/zarechnaya-36.pdf",l191:"docs/lazurnaya-19-1.pdf",l192:"docs/lazurnaya-19-2.pdf",l193:"docs/lazurnaya-19-3.pdf",r1:"docs/rechnaya-1.pdf",r2:"docs/rechnaya-2.pdf"};
-const BUILD="1797252657";
+const BUILD="1797253091";
 const HM={l11:{price:25,area:2062.7,lot:null,view:"park",ready:4,water:0},l191:{price:30,area:2303.1,lot:48,view:"golf",ready:12},l192:{price:26,area:2117.9,lot:34,view:"golf",ready:12},l193:{price:23,area:2226.8,lot:35,view:"golf",ready:12},z35:{price:14.9,area:1465,lot:30,view:"golf",ready:0},z36:{price:14.9,area:1537.1,lot:30,view:"golf",ready:0},r1:{price:26,area:1800,lot:52,view:"river",ready:8},r2:{price:28,area:2125,lot:51,view:"river",ready:8}};
 const QZ=[["budget","Бюджет",[["до $15 млн",15],["до $25 млн",25],["до $30 млн",30],["Не важно",99]]],["area","Площадь дома",[["Около 1 400 м²",1400],["Около 2 000 м²",2000],["Чем больше, тем лучше",9999]]],["view","Что за окном",[["Гольф-поле","golf"],["Река и свой пирс","river"],["Парк и тишина","park"],["Не важно","any"]]],["when","Когда въезжать",[["Сразу",0],["В течение года",12],["Не спешу",99]]]];
 function qzScore(a){return Object.keys(HM).filter(k=>!V2||(HM[k].ready<=a.when&&(a.budget>=99||HM[k].price==null||HM[k].price<=a.budget))).map(k=>{const m=HM[k];let s=0,why=[];
@@ -1428,7 +1428,7 @@ function logo2(){return;document.querySelectorAll('link[rel~="icon"]').forEach(l
 function v2After2(){if(!V2)return;slSync();const p=new URLSearchParams(location.search),lots=p.get("lots");const hl=document.querySelector("form.lf2 input[name=lots]");if(hl&&lots)hl.value=lots;
  document.querySelectorAll("form.lf2").forEach(f=>f.addEventListener("input",()=>{if(!f.dataset.st){f.dataset.st=1;goal("form_start")}},{once:true}))}
 
-const OPR={name:"Point Estate",inn:"",addr:"",mail:""};
+const OPR={name:"ООО «Пойнт Эстейт» (Point Estate)",inn:"7709940590, ОГРН 5137746078069",addr:"121248, г. Москва, Кутузовский проспект, д. 1/7, помещ. II, ком. 1",mail:""};
 const POL=()=>`<section class="s2"><div class="w pol"><span class="eyebrow">Документы</span><h1>Политика обработки персональных данных</h1>
 <p>Редакция от 14 декабря 2026 года.</p>
 <h2>1. Общие положения</h2><p>Настоящая политика определяет порядок обработки и защиты персональных данных посетителей сайта treyvas.ru (далее — Сайт) и составлена в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных». Оператор персональных данных — ${OPR.name}${OPR.inn?", ИНН "+OPR.inn:""}${OPR.addr?", адрес: "+OPR.addr:""} (далее — Оператор). Контакты Оператора: телефон <a href="tel:+74992888867">+7 499 288-88-67</a>${OPR.mail?`, электронная почта <a href="mailto:${OPR.mail}">${OPR.mail}</a>`:""}.</p>
