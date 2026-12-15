@@ -63,10 +63,16 @@ async function crmAdd(lead) {
 
 async function tgSend(text) {
   if (!process.env.TG_TOKEN || !process.env.TG_CHAT) return false;
+  for (let i = 0; i < 3; i++) {
+    try { return await tgOnce(text); }
+    catch (e) { log("tg try " + (i + 1), e.message); if (i === 2) throw e; }
+  }
+}
+async function tgOnce(text) {
   const r = await fetch("https://api.telegram.org/bot" + process.env.TG_TOKEN + "/sendMessage", {
     method: "POST",
     body: new URLSearchParams({ chat_id: process.env.TG_CHAT, text, disable_web_page_preview: "true" }),
-    signal: AbortSignal.timeout(10e3),
+    signal: AbortSignal.timeout(20e3),
   });
   const j = await r.json().catch(() => ({}));
   if (!j.ok) throw new Error("tg " + r.status);
@@ -170,10 +176,12 @@ const server = http.createServer(async (req, res) => {
   const lead = build(d);
   const crm = { ok: false };
   try { crm.id = await crmAdd(lead); crm.ok = true; } catch (e) { crm.err = e.message; }
-  let tg = false;
-  try { tg = await tgSend(tgText(d, lead, crm)); } catch (e) { log("tg fail", e.message); }
-  log("lead", crm.ok ? "crm id " + crm.id : "crm fail: " + crm.err, tg ? "tg ok" : "tg —");
-  if (crm.ok || tg) return send(res, 200, { ok: true }, origin);
+  log("lead", crm.ok ? "crm id " + crm.id : "crm fail: " + crm.err);
+  const tgP = tgSend(tgText(d, lead, crm)).then(ok => { log("tg", ok ? "ok" : "выключен"); return ok; })
+    .catch(e => { log("tg fail", e.message); return false; });
+  if (crm.ok) { send(res, 200, { ok: true }, origin); return; }
+  const tg = await tgP;
+  if (tg) return send(res, 200, { ok: true }, origin);
   return send(res, 502, { ok: false }, origin);
 });
 
