@@ -4,14 +4,14 @@
 //   TG_TOKEN, TG_CHAT             бот и чат для копии заявки (необязательно)
 //   CRM_URL                       по умолчанию https://crm.pointestate.ru
 //   ALLOW_ORIGINS                 через запятую, по умолчанию treyvas.ru и www
-//   PORT                          по умолчанию 8080
+//   PORT                          по умолчанию 3000
 "use strict";
 const http = require("node:http");
 
 const CRM = (process.env.CRM_URL || "https://crm.pointestate.ru").replace(/\/$/, "");
 const ORIGINS = (process.env.ALLOW_ORIGINS || "https://treyvas.ru,https://www.treyvas.ru")
   .split(",").map(s => s.trim()).filter(Boolean);
-const PORT = +process.env.PORT || 8080;
+const PORT = +process.env.PORT || 3000;
 
 const LOTS = {
   l11: "Лот 1 Лазурная 11", l191: "Лот 2 Лазурная 19.1", l192: "Лот 3 Лазурная 19.2",
