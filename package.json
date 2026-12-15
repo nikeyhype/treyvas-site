@@ -1,0 +1,8 @@
+{
+  "name": "treyvas-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сайт treyvas.ru (статичный) + обработчик заявок api/server.js для Timeweb",
+  "scripts": { "build": "echo static", "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
