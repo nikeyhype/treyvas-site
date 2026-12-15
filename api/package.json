@@ -1,0 +1,9 @@
+{
+  "name": "treyvas-lead-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Приём заявок с treyvas.ru: CRM Point Estate + копия в Telegram",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
