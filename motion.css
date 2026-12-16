@@ -1,0 +1,33 @@
+/* motion.css — микроанимации интерфейса (дизайн не меняется, меняется только движение) */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 01 · Нажатие кнопок: короткое «проседание» и пружинный возврат */
+  .btn, .chips button, .lang, .ckb button, nav .navcta {
+    transition: background .25s, color .25s, border-color .25s, transform .5s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  nav .navcta { display: inline-block; }
+  .btn:active, .chips button:active, .lang:active, .ckb button:active, nav .navcta:active {
+    transform: scale(.96);
+    transition-duration: .25s, .25s, .25s, .08s;
+  }
+  .ga { transition: background .2s, opacity .2s, transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+  .ga:active:not(:disabled) { transform: translateY(-50%) scale(.9); transition-duration: .2s, .2s, .08s; }
+
+  /* 02 · Индикатор активного фильтра «скользит» между кнопками */
+  .chips.m-ind { position: relative; }
+  .chips.m-ind button { position: relative; z-index: 1; }
+  .chips.m-ind button.on { background: transparent; border-color: transparent; }
+  .m-pill {
+    position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none;
+    background: var(--bronze, #c39a62);
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1), width .45s cubic-bezier(.22, 1, .36, 1), height .45s cubic-bezier(.22, 1, .36, 1);
+  }
+  .m-pill.m-now { transition: none; }
+
+  /* 03 · Счётчики: ширина не прыгает, пока цифры докручиваются */
+  .nums b.m-cnt { display: inline-block; }
+
+  /* Плавное появление карточек при прокрутке (прерываемое — на transition) */
+  .m-rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .9s cubic-bezier(.22, 1, .36, 1); }
+  .m-rv.m-in { opacity: 1; transform: none; }
+}
